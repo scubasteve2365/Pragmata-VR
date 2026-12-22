@@ -1,13 +1,19 @@
-Pragmata VR 1.2
+Pragmata VR 1.3
 ===============
 PRAGMATA in VR, third person with a gamepad. Free, by scubasteve2365.
 Home page, updates and help: https://github.com/scubasteve2365/Pragmata-VR
 
-Played through to the end of the game. Tested on a Meta Quest 3 (Virtual Desktop, VDXR) and a Pimax Dream Air (SteamVR).
+Version 1.2 was played through to the end on a Meta Quest 3 (Virtual Desktop, VDXR) and a Pimax Dream Air (SteamVR).
+The new features in 1.3 were tested with a simulated headset, not yet in a real one.
 
-NEW IN 1.2
-Hacking menu: the effects the game draws over the hacking grid in the late game (cyan swirl, orange and
-pink smear, yellow brush stroke) are hidden, so the grid stays clear.
+NEW IN 1.3
+Head aim (off by default): hold aim and your shots go where you look. Based on a script by Dan-Danan.
+Mod menu: the game no longer gets your keys while it is open; DualSense without Steam Input (not yet tried
+with a real one).
+General tab: Resolution, Load VR baseline settings, Load best VR performance (press twice).
+The view recenters by itself about 3 seconds after VR starts, and a message on the monitor says so when VR
+does not start.
+Fixed: a black, flickering or wrong picture in one or both eyes after a controller connects or disconnects.
 
 INSTALL
 1. Extract everything in this zip into the PRAGMATA game folder (the one with PRAGMATA.exe).
@@ -47,6 +53,10 @@ Reticle         Original / New / Depth-based. New: the gun reticle on its own la
                 AFW doubling. Depth-based (AFW only): the layer sits at the depth of what you aim at; Depth
                 scale sets how much it shrinks with distance. Use Left / right and Up / down in its section
                 until your shots land on it.
+Head aim        Off by default, under Reticle on the Experimental tab. While you hold aim, shots and reticle
+                follow your head.
+                Two weapon types that fire along the gun barrel are left alone. STOPPED: turn it off and on.
+                NO SCRIPT: extract the zip again.
 Sharp textures  On by default: keeps high resolution textures loaded in VR (more VRAM).
 Max detail      Off by default: highest detail models and textures everywhere (more GPU time and VRAM).
 World scale     1.00x by default. Above 1 the world looks smaller, below 1 bigger. Aiming is not affected.
@@ -59,6 +69,9 @@ field, motion blur, lens distortion, lens flare (and chromatic aberration / film
 Try AFW render mode (General tab) if Native cannot hold your headset's refresh rate.
 
 KNOWN ISSUES
+- Head aim was tested with one gun and a simulated headset, not with every weapon or in a real headset yet.
+- In 1.2 the game could, rarely, freeze or close soon after a controller connected or disconnected. This did not
+  happen in the 1.3 tests, but it is not proven fixed.
 - Some textures can still look soft in VR in places; Sharp textures and Max detail help.
 - A button prompt can now and then still catch the edge of a HUD element's spot.
 - Tested in windowed mode only. Do not change resolution or display mode while in VR.
@@ -76,5 +89,6 @@ https://buymeacoffee.com/scubasteve2365  Thank you!
 CREDITS
 REFramework by praydog. Alternate Frame Warping (PDAFWPlugin.dll) and the RE Engine VR work by PureDark.
 HUD fixes from the community Pragmata VR fix pack. Depth-based reticle by hookmanuk.
+Head aim based on a script by Dan-Danan.
 Menu font Barlow (SIL OFL). Licences: PragmataVR_licenses folder.
 PRAGMATA is a trademark of CAPCOM CO., LTD. Pragmata VR is an unofficial fan modification.

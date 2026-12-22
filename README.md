@@ -14,12 +14,16 @@ fix pack.
 
 **Support:** Pragmata VR is free. If you enjoy it, you can [buy me a coffee](https://buymeacoffee.com/scubasteve2365).
 
-> **Version 1.2.** Played through to the end of the game, tested on a Meta Quest 3 and a Pimax Dream Air. If you
-> find a HUD screen or a spot that does not look right, please [report it](#reporting-a-problem).
+> **Version 1.3.** Version 1.2 was played through to the end of the game on a Meta Quest 3 and a Pimax Dream Air.
+> The new features in 1.3 were tested on a PC with a simulated headset, not yet in a real one. If something does
+> not look or feel right, please [report it](#reporting-a-problem).
 
-**New in 1.2:** the effects the game draws over the hacking grid in the late game (cyan swirl, orange and pink
-smear, yellow brush stroke) are hidden, so the grid stays clear. To update, extract the zip over your 1.1
-install; your settings are kept.
+**New in 1.3:** [Head aim](#head-aim) (off by default), based on a script by Dan-Danan: hold aim and your shots go
+where you look. Also: the game no longer gets your keys while the mod menu is open, the menu supports a DualSense
+without Steam Input (not yet tried with a real one), a Resolution setting, one-press game settings for VR, an
+automatic recenter at the start, and a clear message on the monitor when VR does not start. Fixed: a black,
+flickering or wrong picture in one or both eyes after a controller connects or disconnects. To update, extract the zip over your old install; your
+settings are kept.
 
 <p align="center">
   <img src="docs/images/hud-elements.jpg" alt="The HUD elements Pragmata VR lets you tune" width="90%">
@@ -29,10 +33,10 @@ install; your settings are kept.
 
 | | |
 |---|---|
-| Game | PRAGMATA on Steam (game version 1.3.0.0, the current Steam version) |
+| Game | PRAGMATA on Steam (checked on game version 1.4.0.0, Steam build 26641706, on 2026-12-22) |
 | VR runtime | An OpenXR runtime set as the active one. Tested on SteamVR and on Virtual Desktop (VDXR). |
 | Headset | Any PC VR headset on that runtime. Tested with a Meta Quest 3 (Virtual Desktop, VDXR) and a Pimax Dream Air (SteamVR). **Meta Quest:** use Virtual Desktop with its VDXR runtime. |
-| Gamepad | Xbox, or others through Steam Input |
+| Gamepad | Xbox, or others through Steam Input. The mod menu also reads a DualSense directly (new in 1.3, not yet tried with a real one). |
 | Graphics card | Tested on an NVIDIA RTX 5090. Pragmata is demanding in VR: see [Recommended game settings](#recommended-game-settings). |
 
 ## Install
@@ -80,6 +84,9 @@ it. It has five tabs:
   **Picture** sets how the HUD and the mod menu reach your headset: Auto (default) picks Steady on Virtual
   Desktop and Panel everywhere else. Steady draws them into the view like the game picture, Panel shows them
   as their own layers. If the HUD stretches or shears when you turn your head, try the other one.
+  **Resolution** sets the picture size as a percent of your headset's own, from the next launch. **Load VR baseline
+  settings** and **Load best VR performance** set the game's own graphics options for you; press twice to confirm.
+  The view also recenters by itself about 3 seconds after VR starts.
 - **HUD:** every HUD element in its own section (see below).
 - **Advanced:** sharpening, desktop mirror, the performance log, the low health screen edges, Native in
   menus, Decoupled pitch, and developer tools.
@@ -153,6 +160,23 @@ Newer features, each with its own switch. Press A on a row to change it.
 | Reload textures | A test button: makes the game drop and reload its streamed textures, to compare detail before and after. The row shows RELOADING, then DONE. |
 | World scale (1.00x) | Above 1.00 the world looks smaller (more depth, like a model); below 1.00 it looks bigger. It scales the distance between your eyes and your head movement; aiming is not affected. High values can show more AFW artifacts at object edges. |
 
+### Head aim
+
+Off by default. Turn on **Head aim** under Reticle on the Experimental tab of the mod menu. While you hold aim, your
+shots go where you look and the reticle follows your head; let go of aim and everything is back to normal. You still
+turn the camera with the right stick.
+
+- It works with the HUD in either mode, so there is no need to change your HUD settings.
+- While it is on, the reticle uses the New style if yours is set to Original.
+- Two weapon types fire straight along the gun barrel. Head aim leaves those alone, and their reticle stays where
+  the game puts it.
+- If the row shows **STOPPED**, the script ran into an error and switched itself off: turn Head aim off and on to try
+  again. **NO SCRIPT** means `reframework\autorun\pragmata_head_aim_probe.lua` is missing: extract the zip again.
+
+Head aim is based on a script by [Dan-Danan](https://github.com/Dan-Danan), shared in
+[issue #1](https://github.com/scubasteve2365/Pragmata-VR/issues/1). If you installed that script yourself, the 1.3 zip
+replaces it. With Head aim off, the script does nothing.
+
 ### Render modes
 
 | Mode | What it does |
@@ -206,8 +230,11 @@ before you play.
 Pragmata VR already forces motion blur, lens distortion, lens flares and volumetric fog off, and sets the
 game's own anti-aliasing to TAA, so those stay off even if the menu shows them on.
 
-## Known issues (1.2)
+## Known issues (1.3)
 
+- Head aim was tested with one gun and a simulated headset, not with every weapon or in a real headset yet.
+- In 1.2 the game could, rarely, freeze or close soon after a controller connected or disconnected. This did not
+  happen in the 1.3 tests, but it is not proven fixed.
 - Some textures can still look soft in VR compared with a flat screen in places. Sharp textures and Max detail
   (Experimental tab) help; work continues.
 - A button prompt can now and then still catch the edge of a HUD element's spot.
@@ -266,11 +293,13 @@ holds the documentation, the release files and the releases.
 - **Community Pragmata VR fix pack:** its authors found many of the HUD fixes folded into this mod
 - **Depth-based reticle:** [hookmanuk](https://github.com/hookmanuk) (reticle depth from the game's depth buffer,
   a port of uevrlib's reticule targeting)
+- **Head aim:** [Dan-Danan](https://github.com/Dan-Danan), who wrote and shared the script it is based on
 - **Menu font:** Barlow Semi Condensed, The Barlow Project Authors (SIL Open Font License)
 - Third-party code and licences: see [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)
 
 ## Licence
 
 Pragmata VR's own code and files are under the [MIT licence](LICENSE), like REFramework. The release also
-contains PureDark's `PDAFWPlugin.dll` (MIT licence, PureDark), Khronos's OpenXR loader (Apache 2.0) and the
+contains PureDark's `PDAFWPlugin.dll` (MIT licence, PureDark), Khronos's OpenXR loader (Apache 2.0), the head aim
+script based on Dan-Danan's work (shared without a stated licence, so the MIT licence does not cover it) and the
 other components listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

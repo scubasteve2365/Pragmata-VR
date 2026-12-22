@@ -15,7 +15,7 @@ if not exist "PRAGMATA.exe" (
 
 echo  This removes Pragmata VR's files from the game folder:
 echo    dinput8.dll, openxr_loader.dll, PDAFWPlugin.dll, the Pragmata VR batch files,
-echo    README and licence files.
+echo    README and licence files, and the head aim script in reframework\autorun.
 echo  Your settings in reframework\data (pragmatavr_*) are kept.
 echo.
 choice /c YN /m "  Uninstall Pragmata VR now"
@@ -24,6 +24,7 @@ if errorlevel 2 goto :done
 for %%F in (dinput8.dll openxr_loader.dll PDAFWPlugin.dll PragmataVR_README.txt PragmataVR_install.bat PragmataVR_collect_logs.bat) do (
     if exist "%%F" del /f /q "%%F" && echo  Removed: %%F
 )
+if exist "reframework\autorun\pragmata_head_aim_probe.lua" del /f /q "reframework\autorun\pragmata_head_aim_probe.lua" && echo  Removed: reframework\autorun\pragmata_head_aim_probe.lua
 if exist "PragmataVR_licenses" rmdir /s /q "PragmataVR_licenses" && echo  Removed: PragmataVR_licenses
 
 rem Put back any older HUD scripts the install step moved aside.

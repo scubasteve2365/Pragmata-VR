@@ -12,6 +12,9 @@ PDAFWPlugin.dll        PureDark                       MIT licence           lice
                        https://github.com/PureDark/REFramework (RE9 AFW v1.0-beta.6 release, unmodified)
 openxr_loader.dll      The Khronos Group Inc.         Apache License 2.0    licenses/OpenXR-SDK_LICENSE.txt, licenses/Apache-2.0.txt
                        https://github.com/KhronosGroup/OpenXR-SDK (unmodified)
+pragmata_head_aim_probe.lua   Dan-Danan (original), adapted by scubasteve2365   no licence stated by the author
+                       https://github.com/scubasteve2365/Pragmata-VR/issues/1
+                       Shared by its author in that issue. Pragmata VR's MIT licence does not cover it.
 
 Built into dinput8.dll
 ----------------------
