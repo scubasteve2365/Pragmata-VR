@@ -29,7 +29,7 @@ install; your settings are kept.
 
 | | |
 |---|---|
-| Game | PRAGMATA on Steam (game version 1.3.0.0, the current Steam version) |
+| Game | PRAGMATA on Steam (version 1.2 checked on game version 1.4.0.0, Steam build 26641706, on 2026-12-22) |
 | VR runtime | An OpenXR runtime set as the active one. Tested on SteamVR and on Virtual Desktop (VDXR). |
 | Headset | Any PC VR headset on that runtime. Tested with a Meta Quest 3 (Virtual Desktop, VDXR) and a Pimax Dream Air (SteamVR). **Meta Quest:** use Virtual Desktop with its VDXR runtime. |
 | Gamepad | Xbox, or others through Steam Input |
